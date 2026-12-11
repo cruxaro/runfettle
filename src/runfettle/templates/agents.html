@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="head"><div><h1>Agent versions</h1><p>Configure a workflow, evaluate it, and record a deployment decision.</p></div></div>
+<section class="panel"><div class="bar"><h2>Version register</h2></div>
+{% if versions %}<div tabindex="0" class="scroll" role="region" aria-label="Agent version table">
+<table><thead><tr><th scope="col">Agent</th><th scope="col">Revision</th><th scope="col">Evaluation</th><th scope="col">Deployment</th><th scope="col">Author</th></tr></thead>
+<tbody>{% for ver in versions %}<tr>
+<th scope="row"><a href="{{ url_for('version_detail',version_id=ver.id) }}">{{ ver.agent }} v{{ ver.revision }}</a></th>
+<td>{{ ver.revision }}</td><td>{{ "Passed" if ver.passed else "Failed" if ver.passed == 0 else "Pending" }}</td>
+<td>{{ "Active" if ver.current==ver.id else "Inactive" }}</td><td>{{ ver.actor }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty">No agent versions are registered.</div>{% endif %}
+{% if page>1 or more %}<nav class="paginator" aria-label="Version pages">
+{% if page>1 %}<a href="{{ url_for('agents',page=page-1) }}">Previous</a>{% endif %}<span>Page {{ page }}</span>
+{% if more %}<a href="{{ url_for('agents',page=page+1) }}">Next</a>{% endif %}</nav>{% endif %}
+</section>
+{% if can_create %}<details class="panel inset new-agent">
+<summary>Register an agent version</summary>
+<form class="form" method="post">
+<input type="hidden" name="csrf" value="{{ g.user.csrf }}">
+<label for="agent">Agent name</label><input id="agent" name="agent" maxlength="60" required>
+<label for="spec">Version configuration</label><textarea class="mono" id="spec" name="spec" rows="10" maxlength="3000" required>{
+  "workflow": "document",
+  "instruction": "Use the evidence to select its category.",
+  "tools": ["document_read"],
+  "tool_budget": 4,
+  "token_budget": 128,
+  "attempts": 2,
+  "deadline_seconds": 300
+}</textarea>
+<button>Register version</button>
+</form></details>{% endif %}
+{% endblock %}

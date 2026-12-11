@@ -1,0 +1,24 @@
+from dataclasses import dataclass
+from pathlib import Path
+
+from .contracts import fields, read_json
+from .db import Database
+from .inference import LocalModel
+
+
+@dataclass(frozen=True)
+class Settings:
+    root: Path
+
+    @property
+    def control(self):
+        return Database(self.root / "control.sqlite")
+
+    @property
+    def connector(self):
+        return Database(self.root / "connector.sqlite")
+
+    def model(self):
+        with (self.root / "model.json").open("rb") as stream:
+            data = read_json(stream.read(8193))
+        return LocalModel(**fields(data, "endpoint", "alias", "weights", "runtime"))

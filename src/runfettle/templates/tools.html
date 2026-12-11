@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="head"><div><h1>Registered tools</h1><p>Agent versions grant access to named tools on the local MCP connector.</p></div></div>
+<div class="stack">
+{% for tool in tools %}<section class="panel inset">
+<div class="section-title"><h2>{{ tool.name }}</h2><span>{{ "Approval required" if tool.name=="ticket_route" else "Read only" }}</span></div>
+<p>{{ tool.description }}</p><details><summary>Input schema</summary><pre>{{ tool.inputSchema|tojson(indent=2) }}</pre></details>
+</section>{% endfor %}
+</div>
+{% endblock %}

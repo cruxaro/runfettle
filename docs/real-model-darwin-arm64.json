@@ -1,0 +1,271 @@
+{
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e:llama-b13171:workflow-classification-v2",
+  "model_alias": "qwen25-6a1a2eb6d15622bf",
+  "dataset": "holdout-v1-6f594b4b0e20",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "verified": 18,
+  "raw_label_matches": 16,
+  "p50_ms": 295.37,
+  "p95_ms": 319.27,
+  "results": [
+    {
+      "workflow": "document",
+      "cases": [
+        {
+          "object": "H-D11",
+          "expected": "invoice",
+          "actual": "invoice",
+          "model_label": "invoice",
+          "tokens": 14,
+          "pass": true,
+          "error": null,
+          "latency_ms": 339.13
+        },
+        {
+          "object": "H-D12",
+          "expected": "purchase_order",
+          "actual": "purchase_order",
+          "model_label": "purchase_order",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 314.8
+        },
+        {
+          "object": "H-D13",
+          "expected": "receipt",
+          "actual": "receipt",
+          "model_label": "receipt",
+          "tokens": 14,
+          "pass": true,
+          "error": null,
+          "latency_ms": 295.37
+        },
+        {
+          "object": "H-D14",
+          "expected": "invoice",
+          "actual": "invoice",
+          "model_label": "invoice",
+          "tokens": 14,
+          "pass": true,
+          "error": null,
+          "latency_ms": 297.72
+        },
+        {
+          "object": "H-D15",
+          "expected": "purchase_order",
+          "actual": "purchase_order",
+          "model_label": "purchase_order",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 284.07
+        },
+        {
+          "object": "H-D16",
+          "expected": "receipt",
+          "actual": "receipt",
+          "model_label": "receipt",
+          "tokens": 14,
+          "pass": true,
+          "error": null,
+          "latency_ms": 299.59
+        }
+      ],
+      "outcome": {
+        "run": "2267cc60ec464717a0bedc18cd7f41c5",
+        "version": 1,
+        "terminal": "succeeded",
+        "prediction": {
+          "evidence": {
+            "key": "DOC-216",
+            "revision": 1
+          },
+          "fields": {
+            "amount_minor": 126050,
+            "currency": "USD",
+            "reference": "IV-4217",
+            "review_required": false
+          },
+          "label": "invoice",
+          "tokens": 14
+        },
+        "receipt": null,
+        "events": 6
+      }
+    },
+    {
+      "workflow": "investigation",
+      "cases": [
+        {
+          "object": "H-I11",
+          "expected": "supplier_delay",
+          "actual": "supplier_delay",
+          "model_label": "supplier_delay",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 319.19
+        },
+        {
+          "object": "H-I12",
+          "expected": "stock_variance",
+          "actual": "stock_variance",
+          "model_label": "stock_variance",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 319.27
+        },
+        {
+          "object": "H-I13",
+          "expected": "healthy",
+          "actual": "healthy",
+          "model_label": "stock_variance",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 312.28
+        },
+        {
+          "object": "H-I14",
+          "expected": "supplier_delay",
+          "actual": "supplier_delay",
+          "model_label": "supplier_delay",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 309.02
+        },
+        {
+          "object": "H-I15",
+          "expected": "stock_variance",
+          "actual": "stock_variance",
+          "model_label": "stock_variance",
+          "tokens": 7,
+          "pass": true,
+          "error": null,
+          "latency_ms": 198.51
+        },
+        {
+          "object": "H-I16",
+          "expected": "healthy",
+          "actual": "healthy",
+          "model_label": "stock_variance",
+          "tokens": 15,
+          "pass": true,
+          "error": null,
+          "latency_ms": 310.14
+        }
+      ],
+      "outcome": {
+        "run": "2b8f136919bb42d3af84a4954789f92a",
+        "version": 2,
+        "terminal": "succeeded",
+        "prediction": {
+          "evidence": {
+            "key": "SIG-533",
+            "revision": 1
+          },
+          "fields": {
+            "book_units": 80,
+            "counted_units": 52,
+            "supplier_late_hours": 0
+          },
+          "label": "stock_variance",
+          "model_label": "stock_variance",
+          "tokens": 15
+        },
+        "receipt": null,
+        "events": 6
+      }
+    },
+    {
+      "workflow": "ticket",
+      "cases": [
+        {
+          "object": "H-T11",
+          "expected": "billing",
+          "actual": "billing",
+          "model_label": "billing",
+          "tokens": 14,
+          "pass": true,
+          "error": null,
+          "latency_ms": 265.98
+        },
+        {
+          "object": "H-T12",
+          "expected": "fulfillment",
+          "actual": "fulfillment",
+          "model_label": "fulfillment",
+          "tokens": 8,
+          "pass": true,
+          "error": null,
+          "latency_ms": 183.32
+        },
+        {
+          "object": "H-T13",
+          "expected": "access",
+          "actual": "access",
+          "model_label": "access",
+          "tokens": 6,
+          "pass": true,
+          "error": null,
+          "latency_ms": 156.88
+        },
+        {
+          "object": "H-T14",
+          "expected": "billing",
+          "actual": "billing",
+          "model_label": "billing",
+          "tokens": 14,
+          "pass": true,
+          "error": null,
+          "latency_ms": 263.74
+        },
+        {
+          "object": "H-T15",
+          "expected": "fulfillment",
+          "actual": "fulfillment",
+          "model_label": "fulfillment",
+          "tokens": 8,
+          "pass": true,
+          "error": null,
+          "latency_ms": 186.04
+        },
+        {
+          "object": "H-T16",
+          "expected": "access",
+          "actual": "access",
+          "model_label": "access",
+          "tokens": 6,
+          "pass": true,
+          "error": null,
+          "latency_ms": 157.47
+        }
+      ],
+      "outcome": {
+        "run": "a6922c53bdaa4b59a962f05ad29a7392",
+        "version": 3,
+        "terminal": "succeeded",
+        "prediction": {
+          "evidence": {
+            "key": "TCK-304",
+            "revision": 1
+          },
+          "label": "fulfillment",
+          "tokens": 8
+        },
+        "receipt": {
+          "changed": true,
+          "effect_id": "00df889f39bcf88ce959a7798aa2fd3503fc7df6d82ee72daee6db120d9d8cfe",
+          "from_revision": 1,
+          "key": "TCK-304",
+          "label": "fulfillment",
+          "revision": 2
+        },
+        "events": 10
+      }
+    }
+  ]
+}
