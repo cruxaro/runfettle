@@ -2,13 +2,15 @@
 
 ## Install
 
-Use Python 3.12, uv and a local filesystem supporting SQLite WAL. From a source checkout, run `uv sync --locked` and prefix commands with `uv run --locked`. From a release, verify the wheel and requirements against `SHA256SUMS`, then install into a fresh environment.
+Use Python 3.12, uv and a local filesystem supporting SQLite WAL. From a source checkout, run `uv sync --locked` and prefix commands with `uv run --locked`. For a package install, download the attachments from the [v0.1.0 release](https://github.com/cruxaro/runfettle/releases/tag/v0.1.0) using an account with repository access. From the directory containing all the downloads, run:
 
 ```sh
+shasum -a 256 -c SHA256SUMS
 uv venv --python 3.12
 uv pip sync --require-hashes ./runfettle-runtime.txt
 uv pip install --no-deps ./runfettle-0.1.0-py3-none-any.whl
 source .venv/bin/activate
+runfettle --help
 ```
 
 ## Local model
